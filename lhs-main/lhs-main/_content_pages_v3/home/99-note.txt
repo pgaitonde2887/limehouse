@@ -1,0 +1,4 @@
+Note
+Every Scroll the image changes, content changes but the basic things - Enquire Button, Prospectus Button, Virtual Tour, Burge Menu Option, Search, Parents Login remains on every scroll.
+  Explore our campus - Primary, Senior, Sixth Form & Boarding - will be hyperlinked when pointed at them text can flash with learn more options linking it to the page under Academics (Primary, Senior, Sixth Form, Boarding)
+Mission, Vision - Our Values can be in a moving pattern when when selected at INTEGRITY - Core Values are listed, COMPASSION - Core Values are listed, EXCELLENCE - Core Values are listed

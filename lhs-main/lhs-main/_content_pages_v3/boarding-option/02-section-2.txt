@@ -1,0 +1,3 @@
+SECTION 2 (BELOW SECTION 1)
+Type of Boarding
+IMAGE URL: https://storage.googleapis.com/ai-studio-bucket-561921488967-us-west1/services/pitchmanlabs-ai-slideshow/version-7/Slides/Lime%20House%20School%20Website/Boarding%20Options%20Type.jpg

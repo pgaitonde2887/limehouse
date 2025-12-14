@@ -1,0 +1,281 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Source+Sans+3:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Lime House School Colors - Traditional British Boarding School */
+    --background: 0 0% 100%;
+    --foreground: 150 30% 10%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 150 30% 10%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 150 30% 10%;
+
+    /* Deep Navy Blue - Primary brand color #275275 */
+    --primary: 207 50% 31%;
+    --primary-foreground: 45 30% 95%;
+
+    /* Warm Gold - Accent color */
+    --secondary: 42 70% 55%;
+    --secondary-foreground: 207 50% 15%;
+
+    /* Muted blue */
+    --muted: 207 15% 94%;
+    --muted-foreground: 207 10% 40%;
+
+    /* Light gold accent */
+    --accent: 42 60% 92%;
+    --accent-foreground: 207 50% 15%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 207 15% 85%;
+    --input: 207 15% 85%;
+    --ring: 207 50% 31%;
+
+    --radius: 0.5rem;
+
+    /* Custom colors */
+    --navy: 207 50% 31%;
+    --navy-light: 207 40% 45%;
+    --gold: 42 70% 55%;
+    --gold-light: 42 60% 70%;
+    --cream: 45 30% 95%;
+    --stone: 40 15% 90%;
+
+    /* Typography */
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: 'Source Sans 3', system-ui, sans-serif;
+
+    /* Shadows */
+    --shadow-elegant: 0 4px 20px -4px hsl(207 50% 31% / 0.15);
+    --shadow-card: 0 10px 40px -10px hsl(207 50% 31% / 0.12);
+    --shadow-hero: 0 25px 50px -12px hsl(0 0% 0% / 0.25);
+
+    /* Gradients */
+    --gradient-hero: linear-gradient(180deg, hsl(0 0% 0% / 0.1) 0%, hsl(0 0% 0% / 0.4) 100%);
+    --gradient-gold: linear-gradient(135deg, hsl(42 70% 55%) 0%, hsl(42 60% 45%) 100%);
+    --gradient-navy: linear-gradient(135deg, hsl(207 50% 31%) 0%, hsl(207 45% 20%) 100%);
+
+     /* Vintage Parchment Texture (global)
+       - Base: warm cream paper tone
+       - Layer A: ultra-fine letterpress grain (very low opacity)
+       - Layer B: subtle fiber speckle (even lower opacity)
+       Notes:
+       - No gradients/folds/shadows.
+       - Uses SVG feTurbulence via tiny data-URIs (no external images).
+       - Large background-size values prevent visible tiling.
+     */
+     --paper-base: #f3efe6; /* warm cream/beige, paper-like */
+     --paper-grain-intensity: 0.06; /* 0.03–0.10 recommended */
+     --paper-fiber-intensity: 0.035; /* 0.015–0.06 recommended */
+     --paper-grain-scale: 1800px; /* larger = less repeating */
+     --paper-fiber-scale: 1200px; /* larger = less repeating */
+
+    /* Vintage Parchment Texture Variables */
+    --paper-base: #f9f7f3; /* Warm cream base - resembles premium editorial paper */
+    --paper-grain-intensity: 0.035; /* Very subtle grain for organic feel */
+    --paper-fiber-intensity: 0.02; /* Minimal fiber speckling */
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 207 25% 8%;
+    --foreground: 45 20% 95%;
+
+    --card: 207 25% 12%;
+    --card-foreground: 45 20% 95%;
+
+    --popover: 207 25% 12%;
+    --popover-foreground: 45 20% 95%;
+
+    --primary: 42 70% 55%;
+    --primary-foreground: 207 50% 10%;
+
+    --secondary: 207 30% 20%;
+    --secondary-foreground: 45 20% 95%;
+
+    --muted: 207 20% 15%;
+    --muted-foreground: 207 10% 60%;
+
+    --accent: 207 25% 18%;
+    --accent-foreground: 45 20% 95%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 207 20% 20%;
+    --input: 207 20% 20%;
+    --ring: 42 70% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply text-foreground;
+    font-family: var(--font-body);
+    background-color: var(--paper-base);
+  }
+
+  /* Global paper texture overlay.
+     Why pseudo-element: it renders once and covers the whole app, even where
+     sections use their own background colors (e.g., bg-primary).
+     Why blend-mode: keeps texture subtle and avoids obvious tiling.
+  */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 1;
+    mix-blend-mode: soft-light;
+
+    /* Layer A (grain): fractalNoise, very fine */
+    /* Layer B (fibers): turbulence, slightly sharper speckle */
+    background-image:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.95' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E"),
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='turbulence' baseFrequency='2.2' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23f)' opacity='1'/%3E%3C/svg%3E");
+
+    /* Use huge scales so tiling isn’t visible on large sections */
+    background-size: var(--paper-grain-scale) var(--paper-grain-scale), var(--paper-fiber-scale) var(--paper-fiber-scale);
+    background-position: 0 0, 37px 59px;
+
+    /* Control visibility per layer via overall opacity + alpha via filter layers */
+    filter:
+      opacity(1);
+  }
+
+  /* Per-layer intensity knobs (implemented via separate overlays).
+     Why: SVG data-URIs can’t read CSS vars inside, so we control strength here.
+  */
+  body::before {
+    /* Combine intensities into one practical knob while keeping fibers weaker */
+    opacity: calc(var(--paper-grain-intensity) + (var(--paper-fiber-intensity) * 0.75));
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+}
+
+@layer components {
+  .text-display {
+    font-family: var(--font-display);
+  }
+
+  .text-body {
+    font-family: var(--font-body);
+  }
+
+  .hero-gradient {
+    background: var(--gradient-hero);
+  }
+
+  .gradient-gold {
+    background: var(--gradient-gold);
+  }
+
+  .gradient-navy {
+    background: var(--gradient-navy);
+  }
+
+  .shadow-elegant {
+    box-shadow: var(--shadow-elegant);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .shadow-hero {
+    box-shadow: var(--shadow-hero);
+  }
+
+  .bg-stone {
+    background-color: hsl(var(--stone));
+    background-image: 
+      linear-gradient(
+        135deg,
+        hsl(210, 20%, 92%) 0%,
+        hsl(210, 15%, 94%) 50%,
+        hsl(40, 15%, 93%) 100%
+      );
+  }
+}
+
+@layer utilities {
+  .animate-fade-up {
+    animation: fadeUp 0.8s ease-out forwards;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 1s ease-out forwards;
+  }
+
+  .animate-scale-in {
+    animation: scaleIn 0.6s ease-out forwards;
+  }
+
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.9);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+}

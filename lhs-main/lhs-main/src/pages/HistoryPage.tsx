@@ -18,37 +18,37 @@ const timelineEvents = [
     year: "1899",
     title: "Formal Establishment",
     description: "Lime House School was formally established in Wetheral, a small village five miles east of Carlisle. From its inception, the school aimed to bring out the best in every child through traditional academic excellence and strong moral values.",
-    image: null,
+    image: "https://storage.googleapis.com/ai-studio-bucket-561921488967-us-west1/services/pitchmanlabs-ai-slideshow/version-7/Slides/Lime%20House%20School%20Website/1899%20History.png",
   },
   {
     year: "1947",
     title: "The Move to Hawksdale",
     description: "The school relocated to Hawksdale, near the village of Dalston. Operated as a preparatory school for boys aged up to 13 under the leadership of Mr. Lovelock. The traditions of strong academics and community spirit continued through the 1950s and early 1960s.",
-    image: null,
+    image: "https://storage.googleapis.com/ai-studio-bucket-561921488967-us-west1/services/pitchmanlabs-ai-slideshow/version-7/Slides/Lime%20House%20School%20Website/1947%20History.png",
   },
   {
-    year: "1960s",
+    year: "1960",
     title: "A New Era of Inclusion",
     description: "The arrival of Mr. P.J. Ingrams as Headmaster marked a period of transformation. He introduced O Levels and A Levels, and became the first to admit girls, making Lime House one of the region's early co-educational schools.",
-    image: null,
+    image: "https://storage.googleapis.com/ai-studio-bucket-561921488967-us-west1/services/pitchmanlabs-ai-slideshow/version-7/Slides/Lime%20House%20School%20Website/1960%20History.png",
   },
   {
     year: "1977",
     title: "Growth and Rebuilding",
     description: "After a brief tenure by Mr. A. Templeton-Turner, the school was acquired by the owners of Riverston International (London). Mr. M. Lewis became Headmaster, guiding a period of steady growth.",
-    image: null,
+    image: "https://storage.googleapis.com/ai-studio-bucket-561921488967-us-west1/services/pitchmanlabs-ai-slideshow/version-7/Slides/Lime%20House%20School%20Website/1977%20History.png",
   },
   {
     year: "1983",
     title: "Expansion and New Leadership",
     description: "Ownership transferred to three local businessmen led by Mr. W. Brotherton. With rising enrolment, the school expanded its boarding facilities, establishing Greensyke Farm for the Junior School and The Oaks (Dalston) for girls.",
-    image: "https://storage.googleapis.com/ai-studio-bucket-561921488967-us-west1/services/pitchmanlabs-ai-slideshow/version-7/Slides/Lime%20House%20School%20Website/Our%20History%2019s%20era.jpg",
+    image: "https://storage.googleapis.com/ai-studio-bucket-561921488967-us-west1/services/pitchmanlabs-ai-slideshow/version-7/Slides/Lime%20House%20School%20Website/1983%20History.png",
   },
   {
     year: "1998",
     title: "A Tradition of Growth",
     description: "The school was purchased by Mr. Nigel Rice (Headmaster 1983–2017), Mrs. Diane Rice (Senior Housemistress & Head of Learning Support), and Ms. Jackie Fisher (Bursar). Under their dedicated leadership, Lime House flourished into a family-oriented school.",
-    image: null,
+    image: "https://storage.googleapis.com/ai-studio-bucket-561921488967-us-west1/services/pitchmanlabs-ai-slideshow/version-7/Slides/Lime%20House%20School%20Website/1998%20History.png",
   },
   {
     year: "2024",
@@ -103,23 +103,23 @@ export default function HistoryPage() {
         <SideActions />
 
         {/* Hero */}
-        <section className="relative w-full overflow-hidden" style={{ aspectRatio: '21/9' }}>
+        <section className="relative w-full overflow-hidden" style={{ minHeight: '50vh' }}>
           <motion.img
-            src="https://storage.googleapis.com/ai-studio-bucket-561921488967-us-west1/services/pitchmanlabs-ai-slideshow/version-7/Slides/Lime%20House%20School%20Website/LHSOurHistory.png"
+            src="https://storage.googleapis.com/ai-studio-bucket-561921488967-us-west1/services/pitchmanlabs-ai-slideshow/version-7/Slides/Lime%20House%20School%20Website/Our%20History%20Banner.png"
             alt="Our History"
-            className="h-full w-full object-cover"
+            className="absolute inset-0 h-full w-full object-cover"
             initial={{ scale: 1.2 }}
             animate={{ scale: 1 }}
             transition={{ duration: 1.5, ease: "easeOut" }}
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
-          <div className="absolute inset-0 flex items-center justify-center px-6">
+          <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/50 to-black/40" />
+          <div className="absolute inset-0 flex items-center justify-center px-4 sm:px-6">
             <div className="mx-auto max-w-4xl text-center">
               <motion.p
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6 }}
-                className="text-cream/80 text-sm tracking-[0.3em] uppercase font-body mb-4"
+                className="text-cream/80 text-xs sm:text-sm tracking-[0.3em] uppercase font-body mb-3 sm:mb-4"
               >
                 Since 1865
               </motion.p>
@@ -127,7 +127,7 @@ export default function HistoryPage() {
                 initial={{ opacity: 0, y: 30 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, delay: 0.2 }}
-                className="text-cream font-display text-5xl md:text-7xl"
+                className="text-cream font-display text-3xl sm:text-4xl md:text-5xl lg:text-7xl"
               >
                 Our History
               </motion.h1>
@@ -135,7 +135,7 @@ export default function HistoryPage() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.6, delay: 0.4 }}
-                className="text-cream/90 text-lg font-body mt-6"
+                className="text-cream/90 text-base sm:text-lg font-body mt-4 sm:mt-6"
               >
                 A Legacy of Excellence and Character
               </motion.p>
@@ -144,9 +144,9 @@ export default function HistoryPage() {
         </section>
 
         {/* Horizontal Timeline */}
-        <section className="bg-cream py-16 overflow-hidden">
-          <div className="container mx-auto px-6">
-            <h2 className="font-display text-3xl text-primary text-center mb-12">
+        <section className="bg-cream py-10 md:py-16 overflow-hidden">
+          <div className="container mx-auto px-4 sm:px-6">
+            <h2 className="font-display text-2xl sm:text-3xl text-primary text-center mb-8 md:mb-12">
               Our Journey Through Time
             </h2>
 
@@ -158,14 +158,14 @@ export default function HistoryPage() {
                 <button
                   onClick={() => handleManualNavigation(activeIndex - 1)}
                   disabled={activeIndex === 0}
-                  className="absolute left-0 z-10 w-12 h-12 rounded-full bg-primary text-primary-foreground flex items-center justify-center disabled:opacity-30 disabled:cursor-not-allowed hover:bg-primary/90 transition-colors shadow-lg"
+                  className="absolute left-0 z-10 w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-full bg-primary text-primary-foreground flex items-center justify-center disabled:opacity-30 disabled:cursor-not-allowed hover:bg-primary/90 transition-colors shadow-lg"
                   aria-label="Previous event"
                 >
-                  <ChevronLeft className="w-6 h-6" />
+                  <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6" />
                 </button>
 
                 {/* Timeline Line & Years */}
-                <div className="relative w-full max-w-4xl mx-16 px-4">
+                <div className="relative w-full max-w-4xl mx-10 sm:mx-12 md:mx-16 px-2 sm:px-4 overflow-x-auto no-scrollbar">
                   {/* The line - positioned at center of dots area */}
                   <div className="absolute top-8 left-4 right-4 h-1 bg-primary/20" />
                   
@@ -202,7 +202,7 @@ export default function HistoryPage() {
                         
                         {/* Year label */}
                         <motion.span
-                          className={`mt-3 text-sm font-display transition-colors duration-300 whitespace-nowrap ${
+                          className={`mt-2 sm:mt-3 text-xs sm:text-sm font-display transition-colors duration-300 whitespace-nowrap ${
                             index === activeIndex
                               ? "text-primary font-bold"
                               : "text-muted-foreground"
@@ -222,10 +222,10 @@ export default function HistoryPage() {
                 <button
                   onClick={() => handleManualNavigation(activeIndex + 1)}
                   disabled={activeIndex === timelineEvents.length - 1}
-                  className="absolute right-0 z-10 w-12 h-12 rounded-full bg-primary text-primary-foreground flex items-center justify-center disabled:opacity-30 disabled:cursor-not-allowed hover:bg-primary/90 transition-colors shadow-lg"
+                  className="absolute right-0 z-10 w-8 h-8 sm:w-10 sm:h-10 md:w-12 md:h-12 rounded-full bg-primary text-primary-foreground flex items-center justify-center disabled:opacity-30 disabled:cursor-not-allowed hover:bg-primary/90 transition-colors shadow-lg"
                   aria-label="Next event"
                 >
-                  <ChevronRight className="w-6 h-6" />
+                  <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5 md:w-6 md:h-6" />
                 </button>
               </div>
             </div>
@@ -236,9 +236,9 @@ export default function HistoryPage() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5 }}
-              className="max-w-4xl mx-auto mt-12"
+              className="max-w-4xl mx-auto mt-8 md:mt-12"
             >
-              <div className={`bg-white rounded-2xl shadow-card overflow-hidden min-h-[280px] ${activeEvent.image ? "grid md:grid-cols-2 items-stretch" : "flex items-center justify-center"}`}>
+              <div className={`bg-white rounded-xl sm:rounded-2xl shadow-card overflow-hidden min-h-[240px] sm:min-h-[280px] ${activeEvent.image ? "grid grid-cols-1 md:grid-cols-2 items-stretch" : "flex items-center justify-center"}`}>
                 {activeEvent.image && (
                   <div className="aspect-video md:aspect-auto md:h-full">
                     <img
@@ -248,16 +248,16 @@ export default function HistoryPage() {
                     />
                   </div>
                 )}
-                <div className={`p-6 md:p-8 flex flex-col justify-center ${!activeEvent.image ? "text-center max-w-2xl" : ""}`}>
-                  <div className={`flex items-center gap-4 mb-3 ${!activeEvent.image ? "justify-center" : ""}`}>
-                    <span className="text-4xl md:text-5xl font-display text-secondary">
+                <div className={`p-5 sm:p-6 md:p-8 flex flex-col justify-center ${!activeEvent.image ? "text-center max-w-2xl" : ""}`}>
+                  <div className={`flex items-center gap-3 sm:gap-4 mb-2 sm:mb-3 ${!activeEvent.image ? "justify-center" : ""}`}>
+                    <span className="text-3xl sm:text-4xl md:text-5xl font-display text-secondary">
                       {activeEvent.year}
                     </span>
                   </div>
-                  <h3 className="font-display text-xl md:text-2xl text-primary mb-3">
+                  <h3 className="font-display text-lg sm:text-xl md:text-2xl text-primary mb-2 sm:mb-3">
                     {activeEvent.title}
                   </h3>
-                  <p className="text-muted-foreground font-body leading-relaxed text-base">
+                  <p className="text-muted-foreground font-body leading-relaxed text-sm sm:text-base">
                     {activeEvent.description}
                   </p>
                 </div>

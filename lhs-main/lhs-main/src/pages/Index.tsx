@@ -5,6 +5,7 @@ import Hero from "@/components/Hero";
 import Introduction from "@/components/Introduction";
 import DiscoverSection from "@/components/DiscoverSection";
 import AcademicsSection from "@/components/AcademicsSection";
+import SummerProgramSection from "@/components/SummerProgramSection";
 import MissionSection from "@/components/MissionSection";
 import JoinSection from "@/components/JoinSection";
 import Footer from "@/components/Footer";
@@ -25,6 +26,7 @@ const Index = () => {
         <Introduction />
         <DiscoverSection />
         <AcademicsSection />
+        <SummerProgramSection />
         <MissionSection />
         <JoinSection />
         <Footer />

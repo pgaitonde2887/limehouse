@@ -1,24 +1,41 @@
 import { motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
-import heroImage from "@/assets/hero-aerial.jpg";
-import logo from "@/assets/logo.png";
+import { useRef, useEffect } from "react";
+
+const logo = "https://storage.googleapis.com/ai-studio-bucket-561921488967-us-west1/services/pitchmanlabs-ai-slideshow/version-7/Slides/Lime%20House%20School%20Website/LHS_Logo_nobg.png";
+const videoUrl = "https://storage.googleapis.com/ai-studio-bucket-561921488967-us-west1/services/pitchmanlabs-ai-slideshow/version-7/Slides/Lime%20House%20School%20Website/LHS_Drone_Web_Compressed.mp4";
+const videoPoster = "https://storage.googleapis.com/ai-studio-bucket-561921488967-us-west1/services/pitchmanlabs-ai-slideshow/version-7/Slides/Lime%20House%20School%20Website/LHS_Drone_Poster.png";
 
 const Hero = () => {
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    // Force video to load and play immediately
+    const video = videoRef.current;
+    if (video) {
+      video.load();
+      video.play().catch(() => {
+        // Autoplay may be blocked, that's okay
+      });
+    }
+  }, []);
+
   return (
     <section className="relative h-screen w-full overflow-hidden">
       {/* Background Video */}
-      <div className="absolute inset-0">
+      <div className="absolute inset-0 bg-primary">
         <video
+          ref={videoRef}
           className="w-full h-full object-cover"
           autoPlay
           muted
           loop
           playsInline
-          poster={heroImage}
           preload="auto"
+          poster={videoPoster}
           aria-hidden="true"
         >
-          <source src="https://storage.googleapis.com/ai-studio-bucket-561921488967-us-west1/services/pitchmanlabs-ai-slideshow/version-7/Slides/Lime%20House%20School%20Website/LHS.mp4" type="video/mp4" />
+          <source src={videoUrl} type="video/mp4" />
         </video>
         <div className="absolute inset-0 hero-gradient" />
       </div>
@@ -36,6 +53,8 @@ const Hero = () => {
             src={logo} 
             alt="Lime House School Crest" 
             className="w-40 h-40 md:w-52 md:h-52 object-contain"
+            loading="eager"
+            decoding="async"
           />
           <h1 className="text-cream font-display text-4xl md:text-5xl lg:text-6xl mt-6 tracking-wide">
             Lime House School

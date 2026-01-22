@@ -128,15 +128,14 @@ const RotatingValuesWheel = ({ values }: RotatingValuesWheelProps) => {
           {/* Center circle with logo - no stroke */}
           <circle cx="200" cy="200" r="130" fill="hsl(var(--primary))" stroke="none" className="values-wheel__center-circle" />
           
-          {/* Logo */}
+          {/* Center logo */}
           <image
-            href="/src/assets/logo.png"
-            x="150"
-            y="150"
-            width="100"
-            height="100"
-            className="values-wheel__logo"
-            preserveAspectRatio="xMidYMid meet"
+            href="https://storage.googleapis.com/ai-studio-bucket-561921488967-us-west1/services/pitchmanlabs-ai-slideshow/version-7/Slides/Lime%20House%20School%20Website/LHS_Logo_nobg.png"
+            x="120"
+            y="120"
+            width="160"
+            height="160"
+            className="values-wheel__center-logo"
           />
         </svg>
       </div>

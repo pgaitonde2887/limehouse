@@ -29,23 +29,23 @@ const HeadTeacherPage = () => {
 
 function HeroSection() {
   return (
-    <section className="relative w-full overflow-hidden" style={{ aspectRatio: '21/9' }}>
+    <section className="relative w-full min-h-[50vh] md:h-[60vh] lg:h-[70vh] overflow-hidden">
       <motion.img
-        src="https://storage.googleapis.com/ai-studio-bucket-561921488967-us-west1/services/pitchmanlabs-ai-slideshow/version-7/Slides/Lime%20House%20School%20Website/Head%20Teacher.jpg"
+        src="https://storage.googleapis.com/ai-studio-bucket-561921488967-us-west1/services/pitchmanlabs-ai-slideshow/version-7/Slides/Lime%20House%20School%20Website/welcome.png"
         alt="Head Teacher"
         className="absolute inset-0 h-full w-full object-cover"
         initial={{ scale: 1.2 }}
         animate={{ scale: 1 }}
         transition={{ duration: 1.5, ease: "easeOut" }}
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
+      <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/50 to-black/40" />
       <div className="absolute inset-0 flex items-center justify-center">
-        <div className="text-center px-6">
+        <div className="text-center px-4 sm:px-6">
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="text-cream/80 text-sm tracking-[0.3em] uppercase font-body mb-4"
+            className="text-cream/80 text-xs sm:text-sm tracking-[0.3em] uppercase font-body mb-3 md:mb-4"
           >
             A Message From Our Head
           </motion.p>
@@ -53,7 +53,7 @@ function HeroSection() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-cream font-display text-4xl md:text-6xl"
+            className="text-cream font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl"
           >
             Welcome to Lime House
           </motion.h1>
@@ -68,8 +68,8 @@ function MessageSection() {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section ref={ref} className="py-20 bg-cream">
-      <div className="container max-w-6xl mx-auto px-6">
+    <section ref={ref} className="py-12 md:py-16 lg:py-20 bg-cream">
+      <div className="container max-w-6xl mx-auto px-4 sm:px-6">
         <div className="grid lg:grid-cols-5 gap-12 items-start">
           {/* Head Teacher Photo & Info */}
           <motion.div
@@ -109,12 +109,12 @@ function MessageSection() {
           >
             <div className="flex items-start gap-4">
               <Quote className="w-12 h-12 text-secondary flex-shrink-0 rotate-180" />
-              <p className="text-2xl md:text-3xl font-display text-primary leading-relaxed">
+              <p className="text-2xl md:text-3xl font-display text-primary leading-relaxed italic">
                 Lime House is a school of outstanding potential, its vibrancy and tolerance reflected in each of its pupils.
               </p>
             </div>
 
-            <div className="space-y-6 text-muted-foreground font-body leading-relaxed text-lg">
+            <div className="space-y-6 text-muted-foreground font-body leading-relaxed text-lg italic">
               <p>
                 Lime House School was founded in 1899 and has enjoyed the beautiful grounds of its present 
                 location near Carlisle since 1946. It genuinely offers the best of both worlds: a rural 
@@ -199,8 +199,8 @@ function ValuesSection() {
   ];
 
   return (
-    <section ref={ref} className="py-20 bg-primary">
-      <div className="container max-w-6xl mx-auto px-6">
+    <section ref={ref} className="py-12 md:py-16 lg:py-20 bg-primary">
+      <div className="container max-w-6xl mx-auto px-4 sm:px-6">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
@@ -213,7 +213,7 @@ function ValuesSection() {
           </h2>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
           {values.map((value, index) => (
             <motion.div
               key={value.title}
@@ -240,8 +240,8 @@ function CTASection() {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section ref={ref} className="py-20 bg-stone-50">
-      <div className="container max-w-4xl mx-auto px-6 text-center">
+    <section ref={ref} className="py-12 md:py-16 lg:py-20 bg-stone-50">
+      <div className="container max-w-4xl mx-auto px-4 sm:px-6 text-center">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}

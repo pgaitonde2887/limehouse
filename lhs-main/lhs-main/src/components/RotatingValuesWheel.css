@@ -69,6 +69,10 @@
   stroke: none;
 }
 
+.values-wheel__center-logo {
+  pointer-events: none;
+}
+
 .values-wheel__logo {
   pointer-events: none;
 }
@@ -131,6 +135,15 @@
   }
   to {
     transform: rotate(360deg);
+  }
+}
+
+@keyframes counter-rotate-wheel {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
   }
 }
 

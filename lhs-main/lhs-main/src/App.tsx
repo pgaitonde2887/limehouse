@@ -8,64 +8,106 @@ import Index from "./pages/Index";
 import AboutPage from "./pages/AboutPage";
 import HistoryPage from "./pages/HistoryPage";
 import HeadTeacherPage from "./pages/HeadTeacherPage";
+import MissionVisionPage from "./pages/MissionVisionPage";
+import PoliciesPage from "./pages/PoliciesPage";
+import InspectionPage from "./pages/InspectionPage";
+import AcademicsPage from "./pages/AcademicsPage";
+import PrimarySchoolPage from "./pages/PrimarySchoolPage";
+import SeniorSchoolPage from "./pages/SeniorSchoolPage";
+import SixthFormPage from "./pages/SixthFormPage";
+import AcademicResultsPage from "./pages/AcademicResultsPage";
+import UniversityDestinationsPage from "./pages/UniversityDestinationsPage";
+import SENPage from "./pages/SENPage";
+import BoardingPage from "./pages/BoardingPage";
+import BoardingOptionsPage from "./pages/BoardingOptionsPage";
+import BoardingLifePage from "./pages/BoardingLifePage";
+import PastoralCarePage from "./pages/PastoralCarePage";
+import MealsPage from "./pages/MealsPage";
+import AdmissionsPage from "./pages/AdmissionsPage";
+import UKAdmissionsPage from "./pages/UKAdmissionsPage";
+import InternationalAdmissionsPage from "./pages/InternationalAdmissionsPage";
+import ScholarshipsFeesPage from "./pages/ScholarshipsFeesPage";
+import TermDatesPage from "./pages/TermDatesPage";
+import LifeAtLimeHousePage from "./pages/LifeAtLimeHousePage";
+import SchoolStoriesPage from "./pages/SchoolStoriesPage";
+import SportsPage from "./pages/SportsPage";
+import ExtracurricularPage from "./pages/ExtracurricularPage";
+import MusicCreativeArtsPage from "./pages/MusicCreativeArtsPage";
+import DukeOfEdinburghPage from "./pages/DukeOfEdinburghPage";
+import StudentWellbeingPage from "./pages/StudentWellbeingPage";
+import InternationalSummerSchoolPage from "./pages/InternationalSummerSchoolPage";
+import NewsEventsPage from "./pages/NewsEventsPage";
+import ContactPage from "./pages/ContactPage";
 import DocPage from "./pages/DocPage";
 import NotFound from "./pages/NotFound";
+import ScrollToTop from "@/components/ScrollToTop";
+import { useEffect } from "react";
+import { preloadHeroImagesProgressive } from "@/utils/imagePreloader";
 
 const queryClient = new QueryClient();
 
-const App = () => (
-  <HelmetProvider>
-    <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-        <Toaster />
-        <Sonner />
-        <BrowserRouter>
-          <Routes>
-            <Route path="/" element={<Index />} />
-            <Route path="/about" element={<AboutPage />} />
-            <Route path="/about/history" element={<HistoryPage />} />
-            <Route path="/about/headteacher" element={<HeadTeacherPage />} />
-            <Route path="/about/mission-vision" element={<DocPage pageKey="mission-vision" />} />
-            <Route path="/about/policies" element={<DocPage pageKey="policies" />} />
-            <Route path="/about/inspection" element={<DocPage pageKey="inspection" />} />
+const App = () => {
+  // Preload hero images when app first loads
+  useEffect(() => {
+    preloadHeroImagesProgressive();
+  }, []);
 
-            <Route path="/academics" element={<DocPage pageKey="academics" />} />
-            <Route path="/academics/primary" element={<DocPage pageKey="primary-school" />} />
-            <Route path="/academics/senior" element={<DocPage pageKey="senior-school" />} />
-            <Route path="/academics/sixth-form" element={<DocPage pageKey="sixth-form" />} />
-            <Route path="/academics/results" element={<DocPage pageKey="academic-results" />} />
-            <Route path="/academics/university-destinations" element={<DocPage pageKey="university-destinations" />} />
-            <Route path="/academics/sen" element={<DocPage pageKey="sen" />} />
+  return (
+    <HelmetProvider>
+      <QueryClientProvider client={queryClient}>
+        <TooltipProvider>
+          <Toaster />
+          <Sonner />
+          <BrowserRouter>
+            <ScrollToTop />
+            <Routes>
+              <Route path="/" element={<Index />} />
+              <Route path="/about" element={<AboutPage />} />
+              <Route path="/about/history" element={<HistoryPage />} />
+              <Route path="/about/headteacher" element={<HeadTeacherPage />} />
+              <Route path="/about/mission-vision" element={<MissionVisionPage />} />
+              <Route path="/about/policies" element={<PoliciesPage />} />
+              <Route path="/about/inspection" element={<InspectionPage />} />
 
-            <Route path="/boarding" element={<DocPage pageKey="boarding" />} />
-            <Route path="/boarding/options" element={<DocPage pageKey="boarding-option" />} />
-            <Route path="/boarding/life" element={<DocPage pageKey="boarding-life" />} />
-            <Route path="/boarding/pastoral-care" element={<DocPage pageKey="pastoral-care" />} />
-            <Route path="/boarding/meals" element={<DocPage pageKey="meals" />} />
+              <Route path="/academics" element={<AcademicsPage />} />
+              <Route path="/academics/primary" element={<PrimarySchoolPage />} />
+              <Route path="/academics/senior" element={<SeniorSchoolPage />} />
+              <Route path="/academics/sixth-form" element={<SixthFormPage />} />
+              <Route path="/academics/results" element={<AcademicResultsPage />} />
+              <Route path="/academics/university-destinations" element={<UniversityDestinationsPage />} />
+              <Route path="/academics/sen" element={<SENPage />} />
 
-            <Route path="/admissions" element={<DocPage pageKey="admissions" />} />
-            <Route path="/admissions/uk" element={<DocPage pageKey="uk-admissions" />} />
-            <Route path="/admissions/international" element={<DocPage pageKey="international-admissions" />} />
-            <Route path="/admissions/scholarships-fees" element={<DocPage pageKey="scholarships-fees" />} />
-            <Route path="/admissions/term-dates" element={<DocPage pageKey="term-dates" />} />
+              <Route path="/boarding" element={<BoardingPage />} />
+              <Route path="/boarding/options" element={<BoardingOptionsPage />} />
+              <Route path="/boarding/life" element={<BoardingLifePage />} />
+              <Route path="/boarding/pastoral-care" element={<PastoralCarePage />} />
+              <Route path="/boarding/meals" element={<MealsPage />} />
 
-            <Route path="/life-at-lime-house" element={<DocPage pageKey="life-at-lime-house" />} />
-            <Route path="/life-at-lime-house/stories" element={<DocPage pageKey="school-stories" />} />
-            <Route path="/life-at-lime-house/sport" element={<DocPage pageKey="sports" />} />
-            <Route path="/life-at-lime-house/extracurricular" element={<DocPage pageKey="extracurricular-activity" />} />
-            <Route path="/life-at-lime-house/music-arts" element={<DocPage pageKey="music-creative-arts" />} />
-            <Route path="/life-at-lime-house/duke-of-edinburgh" element={<DocPage pageKey="duke-of-edinbergh" />} />
-            <Route path="/life-at-lime-house/student-wellbeing" element={<DocPage pageKey="student-wellbeing" />} />
+              <Route path="/admissions" element={<AdmissionsPage />} />
+              <Route path="/admissions/uk" element={<UKAdmissionsPage />} />
+              <Route path="/admissions/international" element={<InternationalAdmissionsPage />} />
+              <Route path="/admissions/scholarships-fees" element={<ScholarshipsFeesPage />} />
+              <Route path="/admissions/term-dates" element={<TermDatesPage />} />
 
-            <Route path="/summer-school" element={<DocPage pageKey="international-summer-school" />} />
-            <Route path="/news-events" element={<DocPage pageKey="news-events" />} />
-            {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
-            <Route path="*" element={<NotFound />} />
-          </Routes>
-        </BrowserRouter>
-      </TooltipProvider>
-    </QueryClientProvider>
-  </HelmetProvider>
-);
+              <Route path="/life-at-lime-house" element={<LifeAtLimeHousePage />} />
+              <Route path="/life-at-lime-house/stories" element={<SchoolStoriesPage />} />
+              <Route path="/life-at-lime-house/sport" element={<SportsPage />} />
+              <Route path="/life-at-lime-house/extracurricular" element={<ExtracurricularPage />} />
+              <Route path="/life-at-lime-house/music-arts" element={<MusicCreativeArtsPage />} />
+              <Route path="/life-at-lime-house/duke-of-edinburgh" element={<DukeOfEdinburghPage />} />
+              <Route path="/life-at-lime-house/student-wellbeing" element={<StudentWellbeingPage />} />
+
+              <Route path="/summer-school" element={<InternationalSummerSchoolPage />} />
+              <Route path="/news-events" element={<NewsEventsPage />} />
+              <Route path="/contact" element={<ContactPage />} />
+              {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+              <Route path="*" element={<NotFound />} />
+            </Routes>
+          </BrowserRouter>
+        </TooltipProvider>
+      </QueryClientProvider>
+    </HelmetProvider>
+  );
+};
 
 export default App;

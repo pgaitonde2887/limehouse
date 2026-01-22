@@ -1,4 +1,4 @@
-import logo from "@/assets/logo.png";
+const logo = "https://storage.googleapis.com/ai-studio-bucket-561921488967-us-west1/services/pitchmanlabs-ai-slideshow/version-7/Slides/Lime%20House%20School%20Website/LHS_Logo_nobg.png";
 
 const SiteFooter = () => {
   return (

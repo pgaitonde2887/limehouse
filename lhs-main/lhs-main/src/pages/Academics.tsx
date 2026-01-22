@@ -4,7 +4,7 @@ import { useState } from "react";
 import Header from "@/components/Header";
 import SideActions from "@/components/SideActions";
 import Footer from "@/components/Footer";
-import primaryImage from "@/assets/primary-classroom.jpg";
+const primaryHeaderImage = "https://storage.googleapis.com/ai-studio-bucket-561921488967-us-west1/services/pitchmanlabs-ai-slideshow/version-7/Slides/Lime%20House%20School%20Website/primaryheader.png";
 import seniorImage from "@/assets/senior-science.jpg";
 import sixthFormImage from "@/assets/sixth-form.jpg";
 
@@ -14,7 +14,7 @@ const tabs = [
     label: "Primary (7-11)",
     title: "The Primary School at Lime House",
     subtitle: "Building Bright Foundations for Lifelong Learning",
-    image: primaryImage,
+    image: primaryHeaderImage,
     description: "At Lime House School, our Primary Department provides a nurturing and stimulating environment where curiosity, creativity, and confidence flourish. Our curriculum blends the best of British academic tradition with a modern, personalised approach.",
     subjects: ["English", "Mathematics", "Science", "History", "Geography", "Design & Technology", "PE & Swimming", "Music", "Art & Craft", "Computing", "German", "Food Technology"],
     features: [
@@ -35,9 +35,16 @@ const tabs = [
     features: [
       "Subject specialist teachers",
       "GCSE and IGCSE pathways",
-      "EAL support available",
       "Strong transition to Sixth Form",
     ],
+    eal: {
+      title: "English as an Additional Language (EAL) Support",
+      content: `Our EAL programme is designed to help students whose first language is not English to develop the language skills necessary for academic success and full participation in school life. Specialist teachers provide tailored support, small group and one-to-one lessons, and integration with mainstream classes.`
+    },
+    pshe: {
+      title: "Personal, Social and Health Education (PSHE)",
+      content: `PSHE is a vital part of the Senior School curriculum, supporting students' personal development, wellbeing, and preparation for adult life. Our programme covers topics such as relationships, health, citizenship, and digital literacy, delivered in a supportive and age-appropriate way.`
+    },
   },
   {
     id: "sixthform",
@@ -137,6 +144,20 @@ const Academics = () => {
                       </li>
                     ))}
                   </ul>
+
+                  {/* EAL and PSHE sections for Senior School */}
+                  {activeTab === "senior" && (
+                    <>
+                      <div className="mt-10">
+                        <h3 className="font-display text-xl text-primary mb-2">{tabs[1].eal.title}</h3>
+                        <p className="font-body text-muted-foreground leading-relaxed">{tabs[1].eal.content}</p>
+                      </div>
+                      <div className="mt-8">
+                        <h3 className="font-display text-xl text-primary mb-2">{tabs[1].pshe.title}</h3>
+                        <p className="font-body text-muted-foreground leading-relaxed">{tabs[1].pshe.content}</p>
+                      </div>
+                    </>
+                  )}
                 </div>
 
                 <div>
